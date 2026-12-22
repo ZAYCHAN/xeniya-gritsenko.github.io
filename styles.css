@@ -125,3 +125,261 @@ body{background:var(--bg);color:var(--text)}
 @media(max-width:900px){.about-bottom{grid-template-columns:.7fr 1fr;}.about-tools{grid-column:1/-1;grid-row:2;}.about-tools .software-list{display:flex}.about-tools>p{max-width:400px}}
 @media(max-width:760px){.about-bottom{display:grid;grid-template-columns:1fr;gap:24px}.about-tools{grid-column:auto;grid-row:auto}.about-tools .software-list{display:flex}.about-tools .software-list span{flex:1}.skill-row summary{grid-template-columns:25px 34px minmax(0,1fr) 18px;gap:10px;padding:20px 0}.skill-main strong{font-size:13px}.skill-main small{font-size:8px;line-height:1.5}.skill-icon{width:30px;height:30px}.skill-detail{padding:0 10px 22px 69px}}
 @media(max-width:420px){.about-tools .software-list{display:grid;grid-template-columns:1fr 1fr}.skill-detail{padding-left:0}}
+
+
+/* Strong terracotta background and stable expertise layout */
+:root{
+  --bg:#925541;
+  --panel:#7b4637;
+  --text:#fff3eb;
+  --muted:#f0d7ca;
+  --soft:#d2aa99;
+  --gold:#f0ad8e;
+  --gold-light:#ffd0b6;
+  --line:#fce5d733;
+}
+html,body{background:#925541!important;color:#fff3eb}
+body{background-color:#925541!important}
+.header{background:rgba(112,62,48,.96)!important;border-color:#fce5d733}
+.nav a{color:#f0d7ca}
+.header-cta{border-color:#f0ad8e99;color:#ffd0b6}
+.menu-toggle{color:#fff3eb}
+.projects,.about,.expertise{background:transparent}
+.projects{position:relative}
+.about{position:relative}
+.expertise{position:relative}
+.footer{background:#704234;color:#f0d7ca}
+.contact{background:#c17a5b!important;color:#321e18!important}
+.contact h2,.contact .phone-link,.contact-links a,.contact-social-static{color:#321e18}
+.contact h2 em{color:#fff0e7}
+.contact .eyebrow,.contact .eyebrow-line{color:#321e18;background-color:#321e18}
+.section-heading>p,.about-text p,.hero-copy,.education-note{color:#f0d7ca}
+.about-text .lead,.education-title{color:#fff3eb}
+.hero-placeholder{background:linear-gradient(125deg,#b8795e 0%,#774536 42%,#d18b6d 43%,#8d503d 44%,#633a30 100%)}
+.hero-placeholder:after{background:linear-gradient(90deg,#704234,#d18b6d 2%,#8d503d 4%,#633a30 96%)}
+.placeholder-one{background:linear-gradient(145deg,#d18b6d,#774536 45%,#e0a184 46%,#754334 70%)}
+.placeholder-two{background:linear-gradient(125deg,#704234,#c17a5b 50%,#8d503d 51%,#633a30)}
+.placeholder-three{background:linear-gradient(135deg,#d9a084,#704234 38%,#a9674d 39%,#633a30)}
+.portrait-placeholder{background:linear-gradient(145deg,#c17a5b,#704234 55%,#e0a184)}
+.image-note{background:#633a30aa}
+.about-tools .software-list span{background:#fff3eb14;border-color:#ffd0b677;color:#fff3eb}
+.skill-list{display:flex;flex-direction:column;border-top:1px solid var(--line);width:100%;min-width:0}
+.skill-list>.skill-row{
+  display:block!important;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0!important;
+  border:0;
+  border-bottom:1px solid var(--line);
+  background:transparent;
+  transition:background .25s ease;
+}
+.skill-list>.skill-row:hover{padding:0!important;background:#fff3eb0b}
+.skill-list>.skill-row>summary{
+  display:grid!important;
+  grid-template-columns:42px 42px minmax(0,1fr) 24px!important;
+  align-items:center;
+  gap:15px;
+  width:100%;
+  min-width:0;
+  min-height:88px;
+  padding:18px 4px!important;
+  margin:0;
+  list-style:none;
+  cursor:pointer;
+}
+.skill-list>.skill-row>summary::-webkit-details-marker{display:none}
+.skill-list>.skill-row>summary::marker{content:""}
+.skill-list>.skill-row .skill-num{display:block;font-size:10px;color:#f4c4ac}
+.skill-list>.skill-row .skill-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid #ffd0b677;border-radius:50%;color:#ffd0b6;font-size:20px;line-height:1}
+.skill-list>.skill-row .skill-main{display:flex;flex-direction:column;gap:7px;min-width:0}
+.skill-list>.skill-row .skill-main strong{display:block;font-size:clamp(14px,1.35vw,17px);line-height:1.35;font-weight:400;color:#fff3eb;overflow-wrap:anywhere}
+.skill-list>.skill-row .skill-main small{display:block;font-size:10px;line-height:1.5;letter-spacing:.35px;color:#f0d7ca;white-space:normal}
+.skill-list>.skill-row .skill-plus{display:block;color:#ffd0b6;font-size:24px;line-height:1;text-align:center;transition:transform .25s}
+.skill-list>.skill-row[open] .skill-plus{transform:rotate(45deg)}
+.skill-list>.skill-row[open] .skill-main strong,.skill-list>.skill-row>summary:hover .skill-main strong{color:#ffd0b6}
+.skill-list>.skill-row .skill-detail{
+  display:block;
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  padding:0 45px 26px 103px;
+  margin:0;
+  animation:skillReveal .3s ease both;
+}
+.skill-list>.skill-row .skill-detail p{max-width:680px;margin:0 0 15px;color:#f0d7ca;font-size:11px;line-height:1.85}
+.skill-list>.skill-row .skill-tags{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+.skill-list>.skill-row .skill-tags span{display:inline-flex;align-items:center;max-width:100%;padding:7px 10px;border:1px solid #ffd0b655;color:#ffe1d2;font-size:9px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:760px){
+  .skill-list>.skill-row>summary{grid-template-columns:28px 32px minmax(0,1fr) 20px!important;gap:9px;min-height:78px;padding:15px 0!important}
+  .skill-list>.skill-row .skill-icon{width:30px;height:30px;font-size:16px}
+  .skill-list>.skill-row .skill-main strong{font-size:13px}
+  .skill-list>.skill-row .skill-main small{font-size:9px}
+  .skill-list>.skill-row .skill-detail{padding:0 4px 22px 69px}
+  .skill-list>.skill-row .skill-tags{gap:6px}
+}
+@media(max-width:420px){
+  .skill-list>.skill-row>summary{grid-template-columns:24px 28px minmax(0,1fr) 18px!important;gap:7px}
+  .skill-list>.skill-row .skill-detail{padding-left:0}
+}
+/* Reliable custom pointer: suppress native cursor everywhere and keep the custom dot above UI */
+html.custom-cursor-active,html.custom-cursor-active *{cursor:none!important}
+.custom-cursor{
+  position:fixed!important;
+  z-index:2147483647!important;
+  width:30px!important;height:30px!important;
+  border:1px solid #ffd0b6!important;
+  border-radius:50%!important;
+  background:rgba(255,208,182,.12)!important;
+  mix-blend-mode:normal!important;
+  pointer-events:none!important;
+  opacity:0;
+}
+.custom-cursor span{width:5px!important;height:5px!important;background:#fff3eb!important}
+.custom-cursor.is-ready{opacity:1!important}
+
+/* Preserve the architectural massing silhouette in the hero */
+.hero-placeholder:after{content:"";position:absolute;width:43%;height:78%;right:12%;bottom:0;background:linear-gradient(90deg,#704234,#d18b6d 2%,#8d503d 4%,#633a30 96%);clip-path:polygon(0 13%,100% 0,100% 100%,0 100%);opacity:.7;inset:auto;z-index:1;border:0}
+.footer{position:relative;z-index:1}
+
+/* Core terracotta layout foundation */
+:root{--bg:#925541;--panel:#7b4637;--text:#fff3eb;--muted:#f0d7ca;--soft:#d2aa99;--gold:#f0ad8e;--gold-light:#ffd0b6;--line:#fce5d733}
+html,body{background:#925541!important;color:#fff3eb}
+body{background-color:#925541!important}
+.header{background:rgba(112,62,48,.96)!important;border-color:#fce5d733}
+.nav a{color:#f0d7ca}.header-cta{border-color:#f0ad8e99;color:#ffd0b6}.menu-toggle{color:#fff3eb}
+.projects,.about,.expertise{background:transparent}
+.footer{background:#754b3d;color:#f4e3da;position:relative;z-index:1;border-top:1px solid #e8c9ba35}
+.footer .brand{color:#fff2eb}.footer a:last-child{color:#f0c4ae}
+.contact{background:#70483b!important;color:#f8eee8!important}
+.contact h2,.contact .phone-link,.contact-links a,.contact-social-static{color:#f8eee8!important}
+.contact h2 em{color:#e6b29a!important}.contact .eyebrow{color:#e6b29a!important}.contact .eyebrow-line{background:#e6b29a!important}
+.section-heading>p,.about-text p,.hero-copy,.education-note{color:#cbb8ae}
+.about-text .lead,.education-title{color:#fff3eb}
+.hero-placeholder{background:linear-gradient(125deg,#b8795e 0%,#774536 42%,#d18b6d 43%,#8d503d 44%,#633a30 100%)}
+.hero-placeholder:after{content:"";position:absolute;width:43%;height:78%;right:12%;bottom:0;background:linear-gradient(90deg,#704234,#d18b6d 2%,#8d503d 4%,#633a30 96%);clip-path:polygon(0 13%,100% 0,100% 100%,0 100%);opacity:.7;inset:auto;z-index:1;border:0}
+.placeholder-one{background:linear-gradient(145deg,#d18b6d,#774536 45%,#e0a184 46%,#754334 70%)}
+.placeholder-two{background:linear-gradient(125deg,#704234,#c17a5b 50%,#8d503d 51%,#633a30)}
+.placeholder-three{background:linear-gradient(135deg,#d9a084,#704234 38%,#a9674d 39%,#633a30)}
+.portrait-placeholder{background:linear-gradient(145deg,#c17a5b,#704234 55%,#e0a184)}
+.image-note{background:#633a30aa}
+.about-tools .software-list span{background:#fff3eb14;border-color:#ffd0b677;color:#fff3eb}
+.skill-list{display:flex;flex-direction:column;border-top:1px solid var(--line);width:100%;min-width:0}
+.skill-list>.skill-row{display:block!important;width:100%;min-width:0;margin:0;padding:0!important;border:0;border-bottom:1px solid var(--line);background:transparent;transition:background .25s ease}
+.skill-list>.skill-row:hover{padding:0!important;background:#fff3eb0b}
+.skill-list>.skill-row>summary{display:grid!important;grid-template-columns:42px 42px minmax(0,1fr) 24px!important;align-items:center;gap:15px;width:100%;min-width:0;min-height:88px;padding:18px 4px!important;margin:0;list-style:none;cursor:pointer}
+.skill-list>.skill-row>summary::-webkit-details-marker{display:none}.skill-list>.skill-row>summary::marker{content:""}
+.skill-list>.skill-row .skill-num{display:block;font-size:10px;color:#f4c4ac}
+.skill-list>.skill-row .skill-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid #ffd0b677;border-radius:50%;color:#ffd0b6;font-size:20px;line-height:1}
+.skill-list>.skill-row .skill-main{display:flex;flex-direction:column;gap:7px;min-width:0}
+.skill-list>.skill-row .skill-main strong{display:block;font-size:clamp(14px,1.35vw,17px);line-height:1.35;font-weight:400;color:#fff3eb;overflow-wrap:anywhere}
+.skill-list>.skill-row .skill-main small{display:block;font-size:10px;line-height:1.5;letter-spacing:.35px;color:#f0d7ca;white-space:normal}
+.skill-list>.skill-row .skill-plus{display:block;color:#ffd0b6;font-size:24px;line-height:1;text-align:center;transition:transform .25s}
+.skill-list>.skill-row[open] .skill-plus{transform:rotate(45deg)}
+.skill-list>.skill-row[open] .skill-main strong,.skill-list>.skill-row>summary:hover .skill-main strong{color:#ffd0b6}
+.skill-list>.skill-row .skill-detail{display:block;width:100%;max-width:100%;box-sizing:border-box;padding:0 45px 26px 103px;margin:0;animation:skillReveal .3s ease both}
+.skill-list>.skill-row .skill-detail p{max-width:680px;margin:0 0 15px;color:#f0d7ca;font-size:11px;line-height:1.85}
+.skill-list>.skill-row .skill-tags{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+.skill-list>.skill-row .skill-tags span{display:inline-flex;align-items:center;max-width:100%;padding:7px 10px;border:1px solid #ffd0b655;color:#ffe1d2;font-size:9px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:760px){.skill-list>.skill-row>summary{grid-template-columns:28px 32px minmax(0,1fr) 20px!important;gap:9px;min-height:78px;padding:15px 0!important}.skill-list>.skill-row .skill-icon{width:30px;height:30px;font-size:16px}.skill-list>.skill-row .skill-main strong{font-size:13px}.skill-list>.skill-row .skill-main small{font-size:9px}.skill-list>.skill-row .skill-detail{padding:0 4px 22px 69px}.skill-list>.skill-row .skill-tags{gap:6px}}
+@media(max-width:420px){.skill-list>.skill-row>summary{grid-template-columns:24px 28px minmax(0,1fr) 18px!important;gap:7px}.skill-list>.skill-row .skill-detail{padding-left:0}}
+html.custom-cursor-active,html.custom-cursor-active *{cursor:none!important}
+.custom-cursor{position:fixed!important;z-index:2147483647!important;width:30px!important;height:30px!important;border:1px solid #ffd0b6!important;border-radius:50%!important;background:rgba(255,208,182,.12)!important;mix-blend-mode:normal!important;pointer-events:none!important;opacity:0}
+.custom-cursor span{width:5px!important;height:5px!important;background:#fff3eb!important}.custom-cursor.is-ready{opacity:1!important}
+
+/* Darker architectural background and animated drawing overlay */
+:root{--bg:#211a18;--panel:#2b211e;--text:#f6eee8;--muted:#cbb8ae;--soft:#a58d82;--gold:#bd795f;--gold-light:#e0a58c;--line:#ead8ce26}
+html,body{background:#211a18!important}
+body{background:linear-gradient(180deg,#211a18 0%,#261c19 48%,#211a18 100%)!important}
+.header{background:rgba(33,26,24,.94)!important}
+.blueprint-bg{position:fixed;z-index:0;inset:0;overflow:hidden;pointer-events:none;color:#d49a80;opacity:.105}
+.blueprint-bg svg{position:absolute;top:3vh;left:50%;width:min(115vw,1500px);height:auto;transform:translate3d(-50%,var(--blueprint-y,0px),0) rotate(-5deg);will-change:transform}
+.blueprint-lines{stroke-dasharray:8 10;animation:blueprintDrift 42s linear infinite}
+.blueprint-dim{opacity:.8;letter-spacing:2px}
+main,.header,.footer{position:relative}main{isolation:isolate}
+.hero,.projects,.about,.expertise,.contact{z-index:1}
+@keyframes blueprintDrift{to{stroke-dashoffset:-720}}
+/* Centered introduction card */
+.about{display:block;padding-top:120px;padding-bottom:125px}
+.about-label{display:flex;justify-content:center;align-items:center;margin-bottom:38px}
+.about-label .vertical-note{display:none}
+.about-content{max-width:1120px;margin:0 auto}
+.about-content>h2{text-align:center;margin:0 auto 54px;max-width:900px}
+.about-bottom{display:grid;grid-template-columns:.8fr .9fr 1.15fr;gap:34px;align-items:stretch}
+.about-tools,.portrait-placeholder,.about-text{min-width:0}
+.about-tools{padding:24px;border:1px solid #d6a18a35;background:linear-gradient(145deg,#2c211eaa,#39272066)}
+.about-tools .software-list{grid-template-columns:1fr 1fr}
+.about-tools .software-list span{position:relative;overflow:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),background .4s,border-color .4s;transform-style:preserve-3d}
+.about-tools .software-list span:before{content:"";position:absolute;inset:-1px;background:linear-gradient(110deg,transparent 25%,#e0a58c55 48%,transparent 70%);transform:translateX(-130%) skewX(-18deg);transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+.about-tools .software-list span:hover{transform:translateY(-5px) rotateX(7deg);background:#bd795f25;border-color:#e0a58c}
+.about-tools .software-list span:hover:before{transform:translateX(130%) skewX(-18deg)}
+.about-education{display:flex;flex-direction:column;gap:8px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.about-education strong{font-size:12px;font-weight:500;line-height:1.6;color:var(--text)}
+.about-education small{font-size:10px;line-height:1.7;color:var(--muted)}
+.portrait-placeholder{min-height:380px}
+.about-text{padding:12px 0}.about-text p{font-size:12px;line-height:2}
+@media(max-width:900px){.about-bottom{grid-template-columns:1fr 1fr}.about-tools{grid-column:1/-1}.portrait-placeholder{min-height:320px}}
+@media(max-width:760px){.about{padding-top:85px;padding-bottom:90px}.about-label{justify-content:flex-start}.about-content>h2{text-align:left}.about-bottom{grid-template-columns:1fr}.about-tools{grid-column:auto}.portrait-placeholder{min-height:300px}.about-education{margin-top:22px}}
+/* Hover effects inspired by technical drawing and registration marks */
+.image-placeholder:after,.gallery-visual:after{content:"";position:absolute;inset:14px;z-index:2;pointer-events:none;border:1px solid #f0c4ae00;background:linear-gradient(90deg,transparent 49.8%,#f0c4ae00 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#f0c4ae00 50%,transparent 50.2%);transition:inset .7s cubic-bezier(.2,.8,.2,1),border-color .5s,background .5s}
+.image-placeholder:before,.gallery-visual:before{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.project-card:hover .image-placeholder:after,.image-placeholder:hover:after,.gallery-item:hover .gallery-visual:after{inset:24px;border-color:#f0c4ae99;background:linear-gradient(90deg,transparent 49.8%,#f0c4ae22 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#f0c4ae22 50%,transparent 50.2%)}
+.project-card:hover .image-placeholder:before,.image-placeholder:hover:before,.gallery-item:hover .gallery-visual:before{transform:scale(1.08);opacity:.9}
+.project-card:hover .project-image,.image-placeholder:hover,.gallery-item:hover .gallery-visual{filter:brightness(1.12) saturate(.88)}
+.project-image,.hero-placeholder,.portrait-placeholder,.gallery-visual{transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .65s}
+.project-card:hover .project-image{transform:scale(1.018)}.gallery-item:hover .gallery-visual{transform:translateY(-4px)}
+/* Larger type and an unfolding drafting animation for competencies */
+.skill-list>.skill-row>summary{min-height:102px}
+.skill-list>.skill-row .skill-main strong{font-size:clamp(17px,1.65vw,21px)}
+.skill-list>.skill-row .skill-main small{font-size:12px}
+.skill-list>.skill-row .skill-num{font-size:12px}
+.skill-list>.skill-row .skill-icon{width:44px;height:44px;font-size:23px;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .4s}
+.skill-list>.skill-row[open] .skill-icon{transform:rotate(45deg) scale(1.08);background:#bd795f25}
+.skill-list>.skill-row .skill-detail p{font-size:13px}
+.skill-list>.skill-row .skill-tags span{font-size:10px}
+.skill-list>.skill-row[open]{background:linear-gradient(90deg,#bd795f13,transparent 75%)}
+.skill-list>.skill-row[open] .skill-detail{animation:skillBlueprint .55s cubic-bezier(.2,.8,.2,1) both}
+.skill-list>.skill-row[open] .skill-detail:before{content:"";display:block;width:100%;height:1px;margin:0 0 18px;background:linear-gradient(90deg,var(--gold-light),transparent);transform-origin:left;animation:drawRule .65s ease both}
+@keyframes skillBlueprint{from{opacity:0;transform:translateY(-12px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}}
+@keyframes drawRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:760px){.skill-list>.skill-row>summary{min-height:88px}.skill-list>.skill-row .skill-main strong{font-size:16px}.skill-list>.skill-row .skill-main small{font-size:11px}.skill-list>.skill-row .skill-icon{width:34px;height:34px;font-size:18px}.skill-list>.skill-row .skill-detail p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.blueprint-lines{animation:none}.about-tools .software-list span,.image-placeholder,.gallery-visual{transition:none}}
+
+/* Keep the hero's architectural massing silhouette above the hover drafting overlay */
+.hero-placeholder:after{content:"";position:absolute;width:43%;height:78%;right:12%;bottom:0;background:linear-gradient(90deg,#704234,#d18b6d 2%,#8d503d 4%,#633a30 96%);clip-path:polygon(0 13%,100% 0,100% 100%,0 100%);opacity:.7;inset:auto;z-index:1;border:0}
+
+
+/* Final palette and layout refinements */
+:root{--bg:#1b1513;--panel:#29201d;--text:#f7eee8;--muted:#cbb8ae;--soft:#a58d82;--gold:#bd8068;--gold-light:#e4ad96;--line:#ead8ce26}
+html,body{background:#1b1513!important}
+body{background:linear-gradient(180deg,#1b1513 0%,#211916 48%,#1b1513 100%)!important}
+.header{background:rgba(27,21,19,.96)!important}
+.blueprint-bg{opacity:.09;color:#d9a18b}
+.contact{background:#805044!important;color:#fff0e8!important}
+.contact .eyebrow,.contact .eyebrow-line{color:#f5d5c7}
+.contact .eyebrow-line{background:#f5d5c7}
+.contact h2 em{color:#f1c7b2}
+.contact-links a,.contact-social-static{border-color:#f5d5c766;color:#fff0e8}
+.contact-links a:hover{color:#fff}
+.footer{background:#593a32!important;color:#e8cfc4!important;border-top:1px solid #e8cfc422}
+.footer .brand{color:#fff0e8!important}
+.footer a:last-child{color:#f1c7b2}
+.about{max-width:1600px;margin-inline:auto}
+.about-content{width:100%;max-width:1180px;margin-inline:auto}
+.about-bottom{grid-template-columns:.9fr .95fr 1.15fr;gap:30px}
+.about-tools{align-self:stretch}
+.about-tools .software-list span{min-height:48px;display:grid;place-items:center}
+.skill-list>.skill-row>summary{min-height:108px}
+.skill-list>.skill-row .skill-main strong{font-size:clamp(18px,1.7vw,22px)}
+.skill-list>.skill-row .skill-main small{font-size:13px}
+.skill-list>.skill-row .skill-detail p{font-size:14px;line-height:1.9}
+.skill-list>.skill-row .skill-tags span{font-size:11px}
+@media(max-width:760px){
+  .about-bottom{grid-template-columns:1fr}
+  .skill-list>.skill-row>summary{min-height:90px}
+  .skill-list>.skill-row .skill-main strong{font-size:17px}
+  .skill-list>.skill-row .skill-main small{font-size:11px}
+  .skill-list>.skill-row .skill-detail p{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.blueprint-lines{animation:none}}

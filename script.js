@@ -90,6 +90,8 @@
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
     if (progressBar) progressBar.style.transform = 'scaleX(' + progress + ')';
+    const blueprint = document.querySelector('.blueprint-bg svg');
+    if (blueprint) blueprint.style.setProperty('--blueprint-y', (window.scrollY * .13) + 'px');
     if (!reduceMotion && window.innerWidth > 760) {
       const heroVisual = document.querySelector('[data-parallax]');
       if (heroVisual) {
@@ -125,6 +127,16 @@
     revealTargets.forEach(el => { if (el.dataset.reveal !== 'hero') observer.observe(el); });
   }
 
+  // Blueprint-like micro interaction when a competency opens
+  document.querySelectorAll('.skill-row').forEach(row => row.addEventListener('toggle', () => {
+    if (row.open) {
+      row.classList.remove('skill-animating');
+      void row.offsetWidth;
+      row.classList.add('skill-animating');
+      window.setTimeout(() => row.classList.remove('skill-animating'), 700);
+    }
+  }));
+
   // Project gallery modal
   const openModal = (card,index) => {
     lastFocused = card;
@@ -156,12 +168,16 @@
     }
   });
 
-  // Custom cursor only on precise pointer devices
-  if (cursor && window.matchMedia('(pointer:fine)').matches && !reduceMotion) {
-    window.addEventListener('pointermove',event => {
+  // Custom cursor: use any connected mouse/trackpad, independent of reduced-motion preference
+  if (cursor && window.matchMedia('(any-pointer:fine)').matches) {
+    document.documentElement.classList.add('custom-cursor-active');
+    const moveCursor = event => {
       cursor.style.setProperty('--cursor-x',event.clientX + 'px');
       cursor.style.setProperty('--cursor-y',event.clientY + 'px');
       cursor.classList.add('is-ready');
-    },{passive:true});
+    };
+    document.addEventListener('mousemove',moveCursor,{passive:true});
+    document.addEventListener('mouseleave',() => cursor.classList.remove('is-ready'));
+    document.addEventListener('mouseenter',() => cursor.classList.add('is-ready'));
   }
 })();
