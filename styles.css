@@ -345,3 +345,6 @@ main,.header,.footer{position:relative}main{isolation:isolate}
 @keyframes drawRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-width:760px){.skill-list>.skill-row>summary{min-height:88px}.skill-list>.skill-row .skill-main strong{font-size:16px}.skill-list>.skill-row .skill-main small{font-size:11px}.skill-list>.skill-row .skill-icon{width:34px;height:34px;font-size:18px}.skill-list>.skill-row .skill-detail p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.blueprint-lines{animation:none}.about-tools .software-list span,.image-placeholder,.gallery-visual{transition:none}}
+
+/* Keep the hero's architectural massing silhouette above the hover drafting overlay */
+.hero-placeholder:after{content:"";position:absolute;width:43%;height:78%;right:12%;bottom:0;background:linear-gradient(90deg,#704234,#d18b6d 2%,#8d503d 4%,#633a30 96%);clip-path:polygon(0 13%,100% 0,100% 100%,0 100%);opacity:.7;inset:auto;z-index:1;border:0}
