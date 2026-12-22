@@ -90,6 +90,8 @@
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
     if (progressBar) progressBar.style.transform = 'scaleX(' + progress + ')';
+    const blueprint = document.querySelector('.blueprint-bg svg');
+    if (blueprint) blueprint.style.setProperty('--blueprint-y', (window.scrollY * .13) + 'px');
     if (!reduceMotion && window.innerWidth > 760) {
       const heroVisual = document.querySelector('[data-parallax]');
       if (heroVisual) {
@@ -124,6 +126,16 @@
     }, {threshold:.12,rootMargin:'0px 0px -45px 0px'});
     revealTargets.forEach(el => { if (el.dataset.reveal !== 'hero') observer.observe(el); });
   }
+
+  // Blueprint-like micro interaction when a competency opens
+  document.querySelectorAll('.skill-row').forEach(row => row.addEventListener('toggle', () => {
+    if (row.open) {
+      row.classList.remove('skill-animating');
+      void row.offsetWidth;
+      row.classList.add('skill-animating');
+      window.setTimeout(() => row.classList.remove('skill-animating'), 700);
+    }
+  }));
 
   // Project gallery modal
   const openModal = (card,index) => {

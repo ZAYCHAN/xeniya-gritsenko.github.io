@@ -238,3 +238,7 @@ html.custom-cursor-active,html.custom-cursor-active *{cursor:none!important}
 }
 .custom-cursor span{width:5px!important;height:5px!important;background:#fff3eb!important}
 .custom-cursor.is-ready{opacity:1!important}
+
+/* Preserve the architectural massing silhouette in the hero */
+.hero-placeholder:after{content:"";position:absolute;width:43%;height:78%;right:12%;bottom:0;background:linear-gradient(90deg,#704234,#d18b6d 2%,#8d503d 4%,#633a30 96%);clip-path:polygon(0 13%,100% 0,100% 100%,0 100%);opacity:.7;inset:auto;z-index:1;border:0}
+.footer{position:relative;z-index:1}
