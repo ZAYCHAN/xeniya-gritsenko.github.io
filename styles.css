@@ -446,3 +446,9 @@ body.lightbox-open{overflow:hidden}
 }
 @media(max-width:420px){.gallery-item:nth-child(n){grid-column:span 12;grid-row:span 4}.hero-collage{min-height:190px}}
 @media(prefers-reduced-motion:reduce){.gallery-visual img,.gallery-zoom,.hero-collage img,.image-lightbox{transition:none}}
+
+/* Consistent darker hover across all photographic surfaces */
+.project-card:hover .project-image{filter:brightness(.78) saturate(.86)!important}
+.gallery-item:hover .gallery-visual,.gallery-trigger:focus-visible .gallery-visual{filter:brightness(.9) saturate(.9)}
+.gallery-item:hover .gallery-visual img,.gallery-trigger:focus-visible .gallery-visual img{filter:brightness(.8) saturate(.84)}
+.hero-collage:hover img{filter:brightness(.76) saturate(.84)}
