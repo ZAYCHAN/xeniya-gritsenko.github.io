@@ -42,9 +42,9 @@
       const items = stage.items.map(([label,src]) => {
         globalIndex += 1;
         const number = String(globalIndex).padStart(2, '0');
-        return '<figure class="gallery-item"><button class="gallery-trigger" type="button" data-lightbox-index="' + (globalIndex - 1) + '" aria-label="Открыть изображение в полном размере: ' + label + '"><span class="gallery-visual"><img src="' + encodeURI(src) + '" alt="' + label + ' — ' + project.title + '" loading="lazy" decoding="async"><span class="gallery-zoom" aria-hidden="true">↗ Развернуть</span></span><span class="gallery-caption"><b>' + number + '</b><span>' + label + '</span><i>Открыть в масштабе ↗</i></span></button></figure>';
+        return '<figure class="gallery-item"><button class="gallery-trigger" type="button" data-lightbox-index="' + (globalIndex - 1) + '" aria-label="Открыть изображение в полном размере: ' + label + '"><span class="gallery-visual"><img src="' + encodeURI(src) + '" alt="' + label + ' — ' + project.title + '" loading="lazy" decoding="async"><span class="gallery-zoom" aria-hidden="true">↗</span></span></button><figcaption><b>' + number + '</b>' + label + '</figcaption></figure>';
       }).join('');
-      return '<section class="modal-stage"><div class="stage-heading"><span class="stage-number">0' + (stageIndex + 1) + '</span><h3 class="stage-title">' + stage.title + '</h3><span class="stage-description">' + stage.desc + '</span></div><div class="gallery-list">' + items + '</div></section>';
+      return '<section class="modal-stage"><div class="stage-heading"><span class="stage-number">0' + (stageIndex + 1) + '</span><h3 class="stage-title">' + stage.title + '</h3><span class="stage-description">' + stage.desc + '</span></div><div class="gallery-grid">' + items + '</div></section>';
     }).join('');
     const count = project.stages.reduce((sum, stage) => sum + stage.items.length, 0);
     const note = document.createElement('p');
