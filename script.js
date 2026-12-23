@@ -53,6 +53,28 @@
     modalStages.appendChild(note);
   };
 
+  // Subtle architectural lift for each character in the hero headline
+  const heroHeading = document.querySelector('.hero-title-wrap h1');
+  if (heroHeading) {
+    const walker = document.createTreeWalker(heroHeading, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+    textNodes.forEach(node => {
+      const fragment = document.createDocumentFragment();
+      [...node.textContent].forEach((character,index) => {
+        if (character === ' ' || character === '\\n') fragment.append(document.createTextNode(character));
+        else {
+          const letter = document.createElement('span');
+          letter.className = 'hero-letter';
+          letter.style.setProperty('--letter-index', index % 12);
+          letter.textContent = character;
+          fragment.append(letter);
+        }
+      });
+      node.replaceWith(fragment);
+    });
+  }
+
   // Mobile navigation
   menuButton?.addEventListener('click', () => {
     const isOpen = nav.classList.toggle('open');
