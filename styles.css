@@ -503,3 +503,12 @@ body.lightbox-open{overflow:hidden}
  .hero-slider-pagination button.is-active{width:24px}
 }
 @media(prefers-reduced-motion:reduce){.hero-slide,.hero-slide img,.hero-slider-arrow,.hero-slider-arrow small,.hero-slider-pagination button{transition:none}}
+
+/* Keep the animated text arrows inside the hero frame */
+.hero-slider-arrow{top:50%;bottom:auto;transform:translateY(-50%);padding:8px 10px;background:#211714a8}
+.hero-slider-arrow:hover{transform:translateY(-50%) translateX(3px);background:#211714d9}
+.hero-slider-prev{left:10px}
+.hero-slider-next{right:10px}
+.hero-slider-arrow small{color:#f4ece5}
+.hero-slider-pagination{bottom:12px}
+@media(max-width:600px){.hero-slider-arrow{top:50%;bottom:auto;padding:7px 8px}.hero-slider-pagination{bottom:9px}}
