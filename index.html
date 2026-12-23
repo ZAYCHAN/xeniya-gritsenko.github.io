@@ -36,8 +36,11 @@
         <p class="hero-copy">Разрабатываю мастер-план, определяю, где пройдут улицы, какими будут кварталы и что строить первым.</p>
       </div>
       <div class="hero-visual" data-parallax>
-        <div class="hero-image image-placeholder hero-placeholder">
-          <span class="image-note">Главная визуализация портфолио</span>
+        <div class="hero-image hero-collage" aria-label="Коллаж мастер-планов трёх проектов">
+          <div class="hero-collage-main"><img src="Ekaterinburg/1_Концепция_Общий вид.jpg" alt="Общий вид мастер-плана Екатеринбурга"></div>
+          <div class="hero-collage-side hero-collage-top"><img src="RostovskayaOblast/2_Концепция_Общий вид.jpg" alt="Общий вид мастер-плана Щепкинского леса"></div>
+          <div class="hero-collage-side hero-collage-bottom"><img src="Simpheropol/3_Концепция_Общий вид.jpg" alt="Общий вид мастер-плана Симферополя"></div>
+          <span class="hero-collage-label">SELECTED MASTERPLANS / 2026</span>
         </div>
         <div class="hero-caption"><span>Портфолио / 2026</span><span>Архитектура как диалог с пространством</span><span>Тюмень · Россия</span></div>
         <div class="hero-index">XG — 2026</div>
@@ -159,6 +162,14 @@
     </div>
   </div>
 
-  <script src="script.js?v=5"></script>
+  <div class="image-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <button class="lightbox-close" type="button" aria-label="Закрыть изображение">×</button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Предыдущее изображение">←</button>
+    <figure class="lightbox-figure"><img class="lightbox-image" alt=""><figcaption class="lightbox-caption"></figcaption></figure>
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Следующее изображение">→</button>
+    <span class="lightbox-counter" aria-live="polite"></span>
+  </div>
+
+  <script src="script.js?v=6"></script>
 </body>
 </html>

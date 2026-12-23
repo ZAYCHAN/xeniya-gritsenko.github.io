@@ -33,6 +33,7 @@
 
   const buildProject = project => {
     modalTitle.textContent = project.title;
+    modalTitle.dataset.projectIndex = String(projects.indexOf(project));
     modalKicker.textContent = project.kicker;
     modalLead.textContent = project.lead;
     modalFacts.innerHTML = project.facts.map(fact => '<span>' + fact + '</span>').join('');
@@ -41,7 +42,7 @@
       const items = stage.items.map(([label,src]) => {
         globalIndex += 1;
         const number = String(globalIndex).padStart(2, '0');
-        return '<figure class="gallery-item"><div class="gallery-visual"><img src="' + encodeURI(src) + '" alt="' + label + ' — ' + project.title + '" loading="lazy" decoding="async"></div><figcaption><b>' + number + '</b>' + label + '</figcaption></figure>';
+        return '<figure class="gallery-item"><button class="gallery-trigger" type="button" data-lightbox-index="' + (globalIndex - 1) + '" aria-label="Открыть изображение: ' + label + '"><span class="gallery-visual"><img src="' + encodeURI(src) + '" alt="' + label + ' — ' + project.title + '" loading="lazy" decoding="async"><span class="gallery-zoom" aria-hidden="true">↗</span></span></button><figcaption><b>' + number + '</b>' + label + '</figcaption></figure>';
       }).join('');
       return '<section class="modal-stage"><div class="stage-heading"><span class="stage-number">0' + (stageIndex + 1) + '</span><h3 class="stage-title">' + stage.title + '</h3><span class="stage-description">' + stage.desc + '</span></div><div class="gallery-grid">' + items + '</div></section>';
     }).join('');
@@ -129,6 +130,60 @@
     }
   });
 
+  // Full-screen image viewer for project drawings
+  const lightbox = document.querySelector('.image-lightbox');
+  const lightboxImage = lightbox?.querySelector('.lightbox-image');
+  const lightboxCaption = lightbox?.querySelector('.lightbox-caption');
+  const lightboxCounter = lightbox?.querySelector('.lightbox-counter');
+  const lightboxClose = lightbox?.querySelector('.lightbox-close');
+  let lightboxItems = [];
+  let lightboxIndex = 0;
+  let lightboxReturnFocus = null;
+  const renderLightbox = () => {
+    const item = lightboxItems[lightboxIndex];
+    if (!item || !lightboxImage) return;
+    lightboxImage.src = encodeURI(item.src);
+    lightboxImage.alt = item.label + ' — ' + item.project;
+    lightboxCaption.textContent = item.label + ' · ' + item.project;
+    lightboxCounter.textContent = String(lightboxIndex + 1).padStart(2,'0') + ' / ' + String(lightboxItems.length).padStart(2,'0');
+  };
+  const openLightbox = index => {
+    const project = projects.find(p => p.stages.some(stage => stage.items.some(item => item[1] === lightboxItems[index]?.src)));
+    if (!lightbox || !lightboxItems[index]) return;
+    lightboxIndex = index;
+    lightboxReturnFocus = document.activeElement;
+    renderLightbox();
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden','false');
+    document.body.classList.add('lightbox-open');
+    lightboxClose?.focus({preventScroll:true});
+  };
+  const closeLightbox = () => {
+    if (!lightbox?.classList.contains('open')) return;
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden','true');
+    document.body.classList.remove('lightbox-open');
+    lightboxReturnFocus?.focus?.({preventScroll:true});
+  };
+  const moveLightbox = direction => {
+    if (!lightboxItems.length) return;
+    lightboxIndex = (lightboxIndex + direction + lightboxItems.length) % lightboxItems.length;
+    renderLightbox();
+  };
+  modalStages?.addEventListener('click',event => {
+    const trigger = event.target.closest('.gallery-trigger');
+    if (!trigger) return;
+    const projectIndex = Number(modal.querySelector('.modal-title')?.dataset.projectIndex ?? -1);
+    const project = projects[projectIndex];
+    if (!project) return;
+    lightboxItems = project.stages.flatMap(stage => stage.items.map(([label,src]) => ({label,src,project:project.title})));
+    openLightbox(Number(trigger.dataset.lightboxIndex));
+  });
+  lightboxClose?.addEventListener('click',closeLightbox);
+  lightbox?.querySelector('.lightbox-prev')?.addEventListener('click',() => moveLightbox(-1));
+  lightbox?.querySelector('.lightbox-next')?.addEventListener('click',() => moveLightbox(1));
+  lightbox?.addEventListener('click',event => { if (event.target === lightbox) closeLightbox(); });
+
   // Project gallery modal
   const openModal = (card,index) => {
     lastFocused = card;
@@ -150,7 +205,9 @@
   modalClose?.addEventListener('click',closeModal);
   modal?.addEventListener('click',event => { if (event.target === modal) closeModal(); });
   document.addEventListener('keydown',event => {
-    if (event.key === 'Escape') closeModal();
+    if (event.key === 'Escape') { if (lightbox?.classList.contains('open')) closeLightbox(); else closeModal(); }
+    if (lightbox?.classList.contains('open') && event.key === 'ArrowRight') moveLightbox(1);
+    if (lightbox?.classList.contains('open') && event.key === 'ArrowLeft') moveLightbox(-1);
     if (event.key === 'Tab' && modal?.classList.contains('open')) {
       const focusables = modal.querySelectorAll('button,a[href],[tabindex]:not([tabindex="-1"])');
       if (!focusables.length) return;
