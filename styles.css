@@ -468,19 +468,3 @@ body.lightbox-open{overflow:hidden}
 .hero-slider-pagination button.is-active{width:42px;background:#e7a184}
 .hero-slider:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
 @media(max-width:600px){.hero-slider{min-height:260px}.hero-slider-arrow{width:38px;height:38px;font-size:19px}.hero-slider-prev{left:10px}.hero-slider-next{right:10px}.hero-slide-label{bottom:16px;left:14px;font-size:9px}.hero-slider-pagination{right:12px;bottom:15px;gap:6px;padding:9px}.hero-slider-pagination button{width:16px}.hero-slider-pagination button.is-active{width:30px}}
-/* Project drawings: a spacious editorial list, never a tiled mosaic */
-.gallery-grid{display:none!important}
-.gallery-list{display:flex;flex-direction:column;gap:34px;margin-top:22px}
-.gallery-item{display:block;width:100%;margin:0;min-width:0}
-.gallery-trigger{display:flex;flex-direction:column;align-items:stretch;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:zoom-in}
-.gallery-visual{position:relative;display:flex;width:100%;height:clamp(260px,48vw,620px);min-height:0;align-items:center;justify-content:center;overflow:hidden;background:#171311;border:1px solid #ffffff12}
-.gallery-visual img{display:block;width:100%;height:100%;object-fit:contain;transition:filter .35s ease,transform .5s ease}
-.gallery-trigger:hover .gallery-visual img,.gallery-trigger:focus-visible .gallery-visual img{filter:brightness(.76) saturate(.82);transform:scale(1.012)}
-.gallery-zoom{position:absolute;right:16px;bottom:16px;padding:10px 13px;border:1px solid #f6eee899;background:#1b1513d9;color:#fff;font-size:10px;letter-spacing:.08em;opacity:0;transform:translateY(5px);transition:opacity .2s,transform .2s}
-.gallery-trigger:hover .gallery-zoom,.gallery-trigger:focus-visible .gallery-zoom{opacity:1;transform:none}
-.gallery-caption{display:flex;align-items:center;gap:14px;padding:12px 2px 0;color:#d0c0b7;font-size:12px}
-.gallery-caption b{color:var(--gold-light);font:11px monospace}
-.gallery-caption i{margin-left:auto;color:#8f8078;font-size:10px;font-style:normal;letter-spacing:.04em}
-.gallery-trigger:focus-visible{outline:1px solid var(--gold-light);outline-offset:5px}
-@media(max-width:600px){.gallery-list{gap:24px}.gallery-visual{height:clamp(220px,62vw,420px)}.gallery-caption{gap:9px;font-size:11px}.gallery-caption i{font-size:9px}}
-@media(prefers-reduced-motion:reduce){.hero-slide,.hero-slide img,.hero-slider-arrow,.gallery-visual img,.gallery-zoom{transition:none}}
