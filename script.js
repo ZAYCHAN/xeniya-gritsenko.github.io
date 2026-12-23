@@ -42,9 +42,9 @@
       const items = stage.items.map(([label,src]) => {
         globalIndex += 1;
         const number = String(globalIndex).padStart(2, '0');
-        return '<figure class="gallery-item"><button class="gallery-trigger" type="button" data-lightbox-index="' + (globalIndex - 1) + '" aria-label="Открыть изображение: ' + label + '"><span class="gallery-visual"><img src="' + encodeURI(src) + '" alt="' + label + ' — ' + project.title + '" loading="lazy" decoding="async"><span class="gallery-zoom" aria-hidden="true">↗</span></span></button><figcaption><b>' + number + '</b>' + label + '</figcaption></figure>';
+        return '<figure class="gallery-item"><button class="gallery-trigger" type="button" data-lightbox-index="' + (globalIndex - 1) + '" aria-label="Открыть изображение в полном размере: ' + label + '"><span class="gallery-visual"><img src="' + encodeURI(src) + '" alt="' + label + ' — ' + project.title + '" loading="lazy" decoding="async"><span class="gallery-zoom" aria-hidden="true">↗ Развернуть</span></span><span class="gallery-caption"><b>' + number + '</b><span>' + label + '</span><i>Открыть в масштабе ↗</i></span></button></figure>';
       }).join('');
-      return '<section class="modal-stage"><div class="stage-heading"><span class="stage-number">0' + (stageIndex + 1) + '</span><h3 class="stage-title">' + stage.title + '</h3><span class="stage-description">' + stage.desc + '</span></div><div class="gallery-grid">' + items + '</div></section>';
+      return '<section class="modal-stage"><div class="stage-heading"><span class="stage-number">0' + (stageIndex + 1) + '</span><h3 class="stage-title">' + stage.title + '</h3><span class="stage-description">' + stage.desc + '</span></div><div class="gallery-list">' + items + '</div></section>';
     }).join('');
     const count = project.stages.reduce((sum, stage) => sum + stage.items.length, 0);
     const note = document.createElement('p');
@@ -130,6 +130,49 @@
     }
   });
 
+
+  // Hero slider: arrows, pagination, mouse drag and touch swipe
+  const heroSlider = document.querySelector('.hero-slider');
+  if (heroSlider) {
+    const slides = [...heroSlider.querySelectorAll('.hero-slide')];
+    const dots = [...heroSlider.querySelectorAll('.hero-slider-pagination button')];
+    let slideIndex = 0, dragStart = null, dragDelta = 0, dragging = false;
+    const showSlide = index => {
+      slideIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide,i) => slide.classList.toggle('is-active', i === slideIndex));
+      dots.forEach((dot,i) => { dot.classList.toggle('is-active',i === slideIndex); dot.setAttribute('aria-pressed',String(i === slideIndex)); });
+    };
+    heroSlider.querySelector('.hero-slider-prev')?.addEventListener('click',() => showSlide(slideIndex - 1));
+    heroSlider.querySelector('.hero-slider-next')?.addEventListener('click',() => showSlide(slideIndex + 1));
+    dots.forEach((dot,i) => dot.addEventListener('click',() => showSlide(i)));
+    heroSlider.addEventListener('keydown',event => {
+      if(event.key === 'ArrowLeft') showSlide(slideIndex - 1);
+      if(event.key === 'ArrowRight') showSlide(slideIndex + 1);
+    });
+    heroSlider.addEventListener('pointerdown',event => {
+      if(event.target.closest('button')) return;
+      dragStart = event.clientX; dragDelta = 0; dragging = true;
+      heroSlider.classList.add('is-dragging');
+      heroSlider.setPointerCapture?.(event.pointerId);
+    });
+    heroSlider.addEventListener('pointermove',event => {
+      if(!dragging) return;
+      dragDelta = event.clientX - dragStart;
+      const active = slides[slideIndex]?.querySelector('img');
+      if(active) active.style.transform = 'translateX(' + Math.max(-100,Math.min(100,dragDelta * .22)) + 'px) scale(.99)';
+    });
+    const finishDrag = () => {
+      if(!dragging) return;
+      dragging = false; heroSlider.classList.remove('is-dragging');
+      slides.forEach(slide => { const img=slide.querySelector('img'); if(img) img.style.transform=''; });
+      if(Math.abs(dragDelta) > 45) showSlide(slideIndex + (dragDelta < 0 ? 1 : -1));
+      dragStart = null; dragDelta = 0;
+    };
+    heroSlider.addEventListener('pointerup',finishDrag);
+    heroSlider.addEventListener('pointercancel',finishDrag);
+    showSlide(0);
+  }
+
   // Full-screen image viewer for project drawings
   const lightbox = document.querySelector('.image-lightbox');
   const lightboxImage = lightbox?.querySelector('.lightbox-image');
@@ -148,7 +191,6 @@
     lightboxCounter.textContent = String(lightboxIndex + 1).padStart(2,'0') + ' / ' + String(lightboxItems.length).padStart(2,'0');
   };
   const openLightbox = index => {
-    const project = projects.find(p => p.stages.some(stage => stage.items.some(item => item[1] === lightboxItems[index]?.src)));
     if (!lightbox || !lightboxItems[index]) return;
     lightboxIndex = index;
     lightboxReturnFocus = document.activeElement;
@@ -183,6 +225,21 @@
   lightbox?.querySelector('.lightbox-prev')?.addEventListener('click',() => moveLightbox(-1));
   lightbox?.querySelector('.lightbox-next')?.addEventListener('click',() => moveLightbox(1));
   lightbox?.addEventListener('click',event => { if (event.target === lightbox) closeLightbox(); });
+  let viewerStartX = null, viewerDeltaX = 0;
+  lightboxImage?.addEventListener('pointerdown',event => {
+    viewerStartX = event.clientX; viewerDeltaX = 0;
+    lightboxImage.setPointerCapture?.(event.pointerId);
+  });
+  lightboxImage?.addEventListener('pointermove',event => {
+    if(viewerStartX !== null) viewerDeltaX = event.clientX - viewerStartX;
+  });
+  const finishViewerDrag = () => {
+    if(viewerStartX === null) return;
+    if(Math.abs(viewerDeltaX) > 55) moveLightbox(viewerDeltaX < 0 ? 1 : -1);
+    viewerStartX = null; viewerDeltaX = 0;
+  };
+  lightboxImage?.addEventListener('pointerup',finishViewerDrag);
+  lightboxImage?.addEventListener('pointercancel',finishViewerDrag);
 
   // Project gallery modal
   const openModal = (card,index) => {
