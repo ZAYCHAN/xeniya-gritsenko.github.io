@@ -139,7 +139,10 @@
     let slideIndex = 0, dragStart = null, dragDelta = 0, dragging = false;
     const showSlide = index => {
       slideIndex = (index + slides.length) % slides.length;
-      slides.forEach((slide,i) => slide.classList.toggle('is-active', i === slideIndex));
+      slides.forEach((slide,i) => {
+        slide.classList.remove('is-featured','is-side-top','is-side-bottom');
+        slide.classList.add(i === slideIndex ? 'is-featured' : i === (slideIndex + 1) % slides.length ? 'is-side-top' : 'is-side-bottom');
+      });
       dots.forEach((dot,i) => { dot.classList.toggle('is-active',i === slideIndex); dot.setAttribute('aria-pressed',String(i === slideIndex)); });
     };
     heroSlider.querySelector('.hero-slider-prev')?.addEventListener('click',() => showSlide(slideIndex - 1));
