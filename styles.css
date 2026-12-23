@@ -383,3 +383,16 @@ body{background:linear-gradient(180deg,#1b1513 0%,#211916 48%,#1b1513 100%)!impo
   .skill-list>.skill-row .skill-detail p{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.blueprint-lines{animation:none}}
+
+/* Real project photography and drawing sheets */
+.project-image{background-size:cover;background-position:center}
+.gallery-visual{aspect-ratio:4/3;min-height:0;background:#29201d}
+.gallery-visual img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;position:relative;z-index:1;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .65s ease}
+.gallery-item:hover .gallery-visual img{transform:scale(1.045);filter:brightness(1.08)}
+.gallery-visual:before{z-index:2;opacity:.5}
+.gallery-visual:after{z-index:3}
+.gallery-item figcaption{font-size:10px;line-height:1.7;color:#d0c0b7}
+.gallery-item figcaption b{color:var(--gold-light)}
+@media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gallery-grid{grid-template-columns:1fr;gap:22px}.gallery-visual{aspect-ratio:16/10}.stage-heading{flex-wrap:wrap;gap:10px}.stage-description{width:100%;margin-left:28px}}
+@media(prefers-reduced-motion:reduce){.gallery-visual img{transition:none}}
