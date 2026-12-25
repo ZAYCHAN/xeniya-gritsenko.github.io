@@ -556,3 +556,16 @@ body.lightbox-open{overflow:hidden}
 .portrait-placeholder:hover img{transform:scale(1.035);filter:saturate(1)}
 .portrait-placeholder .image-note{position:absolute;left:16px;bottom:14px;z-index:1;color:#f4ece5;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;text-shadow:0 1px 10px #000}
 @media(prefers-reduced-motion:reduce){.portrait-placeholder img{transition:none}}
+
+
+/* Mobile hero heading: preserve whole words and use a deliberate three-line composition */
+.hero-title-line{display:inline}
+.hero-word{display:inline-block;white-space:nowrap}
+@media(max-width:760px){
+ .hero-title-wrap h1{font-size:clamp(34px,8.5vw,58px);line-height:1.08;letter-spacing:-2.2px}
+ .hero-title-line{display:block;width:max-content;max-width:100%}
+ .hero-title-wrap h1 em{display:inline-block;white-space:nowrap}
+}
+@media(max-width:420px){
+ .hero-title-wrap h1{font-size:clamp(30px,8.6vw,36px);letter-spacing:-1.6px;line-height:1.12}
+}
