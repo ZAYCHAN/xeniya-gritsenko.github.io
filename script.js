@@ -53,7 +53,7 @@
     modalStages.appendChild(note);
   };
 
-  // Keep each word together while retaining the per-letter hover animation
+  // Subtle architectural lift for each character in the hero headline
   const heroHeading = document.querySelector('.hero-title-wrap h1');
   if (heroHeading) {
     const walker = document.createTreeWalker(heroHeading, NodeFilter.SHOW_TEXT);
@@ -61,21 +61,15 @@
     while (walker.nextNode()) textNodes.push(walker.currentNode);
     textNodes.forEach(node => {
       const fragment = document.createDocumentFragment();
-      node.textContent.split(/(\\s+)/).forEach(token => {
-        if (!token || /^\\s+$/.test(token)) {
-          fragment.append(document.createTextNode(token));
-          return;
-        }
-        const word = document.createElement('span');
-        word.className = 'hero-word';
-        [...token].forEach((character,index) => {
+      [...node.textContent].forEach((character,index) => {
+        if (character === ' ' || character === '\\n') fragment.append(document.createTextNode(character));
+        else {
           const letter = document.createElement('span');
           letter.className = 'hero-letter';
           letter.style.setProperty('--letter-index', index % 12);
           letter.textContent = character;
-          word.append(letter);
-        });
-        fragment.append(word);
+          fragment.append(letter);
+        }
       });
       node.replaceWith(fragment);
     });
